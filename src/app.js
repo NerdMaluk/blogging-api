@@ -30,6 +30,10 @@ app.use("/api/users", userRoutes);
 
 app.use(errorHandler);
 
+app.get("/", (req, res) => {
+  res.send("API is running!");
+});
+
 if (process.env.NODE_ENV !== "test") {
   app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
