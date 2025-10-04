@@ -4,7 +4,7 @@ const { calculateReadingTime } = require("../utils/readingTime");
 
 const createBlog = async (req, res) => {
   const { title, description, tags, body } = req.body;
-  const author = req.user.userId; // Assuming user ID is stored in req.user after authentication
+  const author = req.user.userId;
 
   try {
     const newBlog = new Blog({
@@ -32,7 +32,7 @@ const updateBlog = async (req, res) => {
 
   try {
     const blog = await Blog.findById(id);
-    if (!blog || blog.author.toString() !== req.user.id) {
+    if (!blog || blog.author.toString() !== req.user.userId) {
       return res.status(403).json({ message: "Unauthorized" });
     }
 
@@ -55,7 +55,7 @@ const deleteBlog = async (req, res) => {
 
   try {
     const blog = await Blog.findById(id);
-    if (!blog || blog.author.toString() !== req.user.id) {
+    if (!blog || blog.author.toString() !== req.user.userId) {
       return res.status(403).json({ message: "Unauthorized" });
     }
 
