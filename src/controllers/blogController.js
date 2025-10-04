@@ -4,7 +4,7 @@ const { calculateReadingTime } = require("../utils/readingTime");
 
 const createBlog = async (req, res) => {
   const { title, description, tags, body } = req.body;
-  const author = req.user.id; // Assuming user ID is stored in req.user after authentication
+  const author = req.user.userId; // Assuming user ID is stored in req.user after authentication
 
   try {
     const newBlog = new Blog({
@@ -116,7 +116,7 @@ const listPublishedBlogs = async (req, res) => {
 };
 
 const getUserBlogs = async (req, res) => {
-  const author = req.user.id; // Assuming user ID is stored in req.user after authentication
+  const author = req.user.userId; // Assuming user ID is stored in req.user after authentication
   const { page = 1, limit = 20, state } = req.query;
 
   try {
